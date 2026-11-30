@@ -273,13 +273,6 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;color:var
 .cls .pk{display:flex;flex-direction:column;align-items:center}
 .cls .pk .fa{font-family:var(--fa-display);font-size:30px;line-height:1.3}
 .cls .pk small{font-size:13px;color:var(--muted)}
-.road{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
-.road li{background:var(--surface);border-radius:22px;padding:18px 18px 16px;box-shadow:inset 0 0 0 1.5px var(--line);display:flex;flex-direction:column;gap:6px}
-.road .tower{display:flex;gap:4px;margin-bottom:6px}
-.road .tower span{width:10px;height:15px;border-radius:5px 5px 2px 2px;background:var(--line)}
-.road .tower span.lit{background:var(--glow);box-shadow:0 0 8px rgba(255,200,97,.7)}
-.road b{font-size:18px}
-.road li>span{color:var(--muted);font-size:15px;line-height:1.45}
 details{background:var(--surface);border-radius:20px;margin-bottom:10px;padding:0 22px;box-shadow:inset 0 0 0 1.5px var(--line);max-width:820px}
 summary{cursor:pointer;font-size:19px;font-weight:600;padding:18px 0 14px;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:44px}
 summary::-webkit-details-marker{display:none}
@@ -474,7 +467,7 @@ body.noscroll{overflow:hidden}
 .js .reveal{opacity:0;translate:0 20px}
 .js .reveal.in{opacity:1;translate:0 0;transition:opacity .6s ease,translate .6s cubic-bezier(.2,.7,.2,1)}
 
-@media (max-width:980px){ .classes{grid-template-columns:repeat(2,minmax(0,1fr))} .road{grid-template-columns:1fr 1fr} }
+@media (max-width:980px){ .classes{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:860px){ .path-grid{grid-template-columns:1fr} }
 @media (max-width:600px){
   .night{padding:20px 0 32px}
@@ -498,7 +491,7 @@ body.noscroll{overflow:hidden}
   .sq{width:52px;height:30px;left:36px;top:17px}
   .sqteam.extra{display:none}
   .panel{padding:22px}
-  .classes,.road{grid-template-columns:1fr}
+  .classes{grid-template-columns:1fr}
   .cls{min-height:0}
   .pl-wrap{padding:0 8px 10px}
   .pl-body{padding:20px 16px 18px}
@@ -867,7 +860,7 @@ function renderReview(){
 
 let revealIO=null;
 function setupReveal(){
-  const els=[...document.querySelectorAll(".cls,.road li,details,.word,.quiz,.table-wrap,.rule,.empty")];
+  const els=[...document.querySelectorAll(".cls,details,.word,.quiz,.table-wrap,.rule,.empty")];
   if(!("IntersectionObserver" in window)){els.forEach(e=>e.classList.add("in"));return}
   if(revealIO)revealIO.disconnect();
   revealIO=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const el=en.target;el.classList.add("in");setTimeout(()=>{el.style.transitionDelay=""},1200);revealIO.unobserve(el)}})},{threshold:.12});
@@ -1600,7 +1593,6 @@ function peekTr(w){
 }
 function renderExtras(){
   const total=Object.keys(srs).length,due=dueIds().length,learned=Object.values(srs).filter(c=>c.box>=3).length;
-  const road=[["Weeks 1 to 4","Your first 100 words, everyday phrases, and the spoken “to be”."],["Months 2 and 3","Simple present-tense sentences, questions, and everyday phrases."],["Months 4 to 6","Short conversations on familiar topics, plus listening practice."],["Months 7 to 12","Real conversations with your partner and friends."],["Years 2 to 5","Comfort in any social setting, then reading and the formal register."]];
   return `
   <section class="sec" id="classes"><div class="wrap">
     <h2>Guidebooks</h2>
@@ -1613,21 +1605,6 @@ function renderExtras(){
         <span class="sub">${esc(l.sub)}</span>
         <span class="peek">${l.peek.map(w=>`<span class="pk"><span class="fa" lang="fa">${esc(w)}</span><small>${esc(peekTr(w))}</small></span>`).join("")}</span>
       </button>`).join("")}</div>
-  </div></section>
-
-  <section class="sec"><div class="wrap">
-    <h2>The long road</h2>
-    <p class="lede">A suggested path toward talking with your partner and friends in a year, and feeling at home in any social setting in five.</p>
-    <ol class="road">${road.map((r,i)=>`<li><span class="tower" aria-hidden="true">${[0,1,2,3,4].map(k=>`<span class="${k<=i?"lit":""}"></span>`).join("")}</span><b>${r[0]}</b><span>${r[1]}</span></li>`).join("")}</ol>
-  </div></section>
-
-  <section class="sec"><div class="wrap">
-    <h2>Good to know</h2>
-    <details><summary>Why colloquial Tehrani first?</summary><p>Spoken Persian differs from the written, textbook register in its verb endings, pronunciation, and everyday words. Your goal is conversation with people from Tehran, so this course teaches how they actually talk and adds the formal register later.</p></details>
-    <details><summary>Why script and transliteration together?</summary><p>Seeing both keeps your ears and your eyes learning at the same pace. The transliteration fades only if you decide it should.</p></details>
-    <details><summary>Where is my progress saved?</summary><p>In this browser, on this device. It won’t sync between your phone and laptop yet.</p></details>
-    <details><summary>Why is there no audio on my device?</summary><p>Audio uses a Persian voice built into your device. Many devices don’t have one, and the page tells you when that’s the case. Recorded audio is on the roadmap.</p></details>
-    <details><summary>Can I trust the Persian here?</summary><p>This is a prototype. The content was written by an AI and hasn’t been checked by a native speaker, so double-check anything important.</p></details>
   </div></section>
   <footer>Zabān, a CS193T project prototype. Made by moonlight, with owls.</footer>`;
 }

@@ -48,7 +48,7 @@ claude.ai artifact link is no longer the main copy.
 - The whole site is one self-contained `index.html` (HTML, CSS, JS inline). No build
   step, no framework. Keep it that way unless Libby asks otherwise.
 - Progress (streak, XP, lit towers, spaced-repetition cards) lives in localStorage,
-  per browser. It doesn't sync across devices; this is stated in "Good to know."
+  per browser. It doesn't sync across devices.
 - Lesson engine: `exercisesFor(n)` builds each lesson's queue from exercise builders
   (`exFaEn`, `exEnFa`, `exMatch`, `mkBuild`, `exSay`, `exType`, ...); `check()`,
   `exHTML()`, and `renderPlayer()` grade and draw them. Hearts, XP, streak, and
